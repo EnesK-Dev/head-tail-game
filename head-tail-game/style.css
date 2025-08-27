@@ -1,0 +1,248 @@
+*{
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.row {
+  height: 100%;
+}
+
+.col1 {
+  background-color: #B13BFF;
+}
+
+.col2 {
+  background-color: #FFCC00;
+}
+.card-position{
+    perspective: 1000px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+.card-title{
+  font-size: 2vw;
+  padding-bottom: 4vw;
+}
+.card { 
+    perspective: 1000px;
+    position: relative;
+    background-color:#471396;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    height: 35vw;
+    width: 25vw;
+}
+.scores-title{
+    display: flex;
+    justify-content: space-around;
+}
+.headScore-title, .tailScore-title{
+ font-size:7vw;
+ letter-spacing: 5px;
+ color: #ffff;
+}
+.tailScore-title{
+  margin-left: 10vw;
+}
+.headScore, .tailScore{
+ font-size:15vw;
+ letter-spacing: 5px;
+ color: #ffff;
+ margin-top: 200px;
+}
+.tailScore{
+  margin-left: 10vw;
+}
+
+.head{
+  transform: rotateX(180deg);
+}
+.head,.tail{
+  display: flex;
+  position: absolute;
+  transform: translateX(-50%);
+  backface-visibility: hidden;
+}
+img{
+  width: 15vw;
+}
+
+.flip-button{
+  background-color:#090040;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  border: none;
+  width: 10vw; /* gerekiyorsa */
+  height: 40px;
+  font-size: 1.3vw;
+  letter-spacing: 5px;
+}
+.rest-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90px;              
+  height: 90px;            
+  border-radius: 50%;       
+  background-color: #090040;
+  color: white;
+  border: none;
+  display: flex;            
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  right: 40px;
+  bottom: 20px;
+}
+.rest-button:hover{
+  background-color: #B13BFF;
+  color: #090040;
+}
+
+.flip-button:disabled{
+  background-color: #FFCC00;
+  color: #090040;
+}
+.flip-button:hover{
+  background-color: #FFCC00;
+  color: #090040;
+}
+
+.coin {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  position: relative;
+  width: 15vw;
+  height: 15vw;
+  margin: 0 auto;
+}
+
+.tail {
+  transform: rotateX(180deg);
+}
+
+.head {
+  transform: rotateX(0deg);
+}
+
+@keyframes spin-tail{
+  0%{
+    transform: rotateX(0deg);
+  }
+  100%{
+    transform: rotateX(1980deg);
+  }
+}
+
+@keyframes spin-head{
+    0%{
+    transform: rotateX(0deg);
+  }
+  100%{
+    transform: rotateX(2160deg);
+  }
+}
+
+@media(min-width: 320px) and (max-width: 600px){
+  .card { 
+      position: absolute;
+      height: 300px;
+      width: 200px;
+      margin-bottom: 50px;
+      bottom: 75px;
+  }
+
+  .card-title{
+    font-size: 20px;
+  }
+  
+  .card-position {
+      width: 100%;
+      height: 100%;
+  }
+  
+  .coin {
+      width: 150px;
+      height: 150px;
+      right: 0; 
+      margin: 0 auto;
+      top: 0px;
+  }
+  
+  .head, .tail {
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+  }
+  
+  .image-head, .image-tail {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+  }
+  
+  .headScore, .tailScore {
+      margin-top: 140px;
+      font-size: 50px;
+  }
+  
+  .flip-button {
+      width: 150px;
+      font-size: 16px;
+      bottom: 10px;
+  }
+  
+  .rest-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90px;              
+  height: 90px;            
+  border-radius: 50%;       
+  background-color: #090040;
+  color: white;
+  border: none;
+  display: flex;            
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  right: 40px;
+  bottom: 20px;
+}
+.headScore-title,.tailScore-title{
+  font-size: 60px;
+  margin-top: 20px;
+}
+}
+@media(min-height: 500px) and (max-height: 700px){
+  .card { 
+      position: absolute;
+      height: 300px;
+      width: 200px;
+      margin-bottom: 50px;
+      bottom: 120px;
+      
+  }
+}
